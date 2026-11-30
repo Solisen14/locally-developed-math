@@ -1,37 +1,41 @@
 # HDSB Mathematics Learning Hub
 
-An HDSB-branded planning prototype for locally developed mathematics, MAT1L and MAT2L.
+An HDSB-branded planning resource for locally developed mathematics. The home page has separate Explore MAT1L and Explore MAT2L panels.
 
-The home page offers **Explore MAT1L** and **Explore MAT2L**. Each course has a searchable two-column table of umbrella topics and specific topics. Twelve topic pages connect Grade 7 and Grade 8 foundations with proposed MAT1L and MAT2L learning. Each course/topic view includes a sample prompt, foundation support, teacher look-fors, and a possible solution.
+## MAT1L curriculum navigator
 
-## Curriculum status
+MAT1L is organized by the source strand headings, then overall expectations, with specific expectations as subgroups. It contains 14 overall and 80 unique specific expectations: 13 overall and 74 specific expectations from the 2005 LDCC curriculum, plus one overall and six specific financial literacy expectations from the TDSB November 2026 submission. The financial literacy addition is labelled as a submission; this document does not establish HDSB approval.
 
-This is a planning prototype, not a completed or approved board curriculum resource. The Grade 7/8 cards identify broad foundation connections. MAT1L/MAT2L teaching progressions require expectation-by-expectation review against the HDSB-approved course documents. The original EDU GAINS LDCC document was unavailable during initial preparation; this is recorded in the site's curriculum notes.
+Search supports expectation wording, headings, and codes. Overall expectations expand to show specific subgroups. Each specific expectation has a direct link, for example `#expectation/MAT1L/DPR1.03`. Expand all and Collapse all support browsing. Earlier MAT1L draft topic URLs now open the curriculum navigator.
 
-Numeracy is a supporting navigation category. Financial literacy connects to money sense. The organizers do not replace the approved course strands, and the twelve topics do not claim complete course coverage. Foundation support may start earlier than Grade 7 where needed.
+The three literacy overall expectations have no separate numbered specific-expectation block in the source. The strand’s specific blocks are repeated beneath those overalls for navigation, with an explanatory note. Counts use unique codes. The website’s parent-child arrangement does not assert an official one-to-one mapping.
+
+## Mandatory content rule
+
+**Use the exact wording in the curriculum documents for curriculum expectations. No paraphrasing, shortened examples, modernization of examples, invented expectations, or silent corrections. Preserve the original codes and punctuation.** Interface instructions and clearly identified teaching materials are separate from curriculum quotations.
+
+`mat1l-curriculum.js` holds the quotations separately from display logic. Layout whitespace is normalized. Fractions lost in conversion were checked against the original PDF. See [CURRICULUM_SOURCES.md](CURRICULUM_SOURCES.md) for sources and notation details. Any curriculum-text edit requires comparison with its source before publishing.
+
+## MAT2L status
+
+MAT2L retains the earlier topic-based planning draft. Its Grade 7/8 connections, proposed course learning, and sample activities have not yet received the MAT1L source-verbatim revision. Do not treat those draft teaching suggestions as curriculum quotations or complete course coverage.
 
 ## Hosting and transfer
 
-The site uses plain HTML, CSS, and JavaScript, with relative asset paths and no build step. GitHub Pages can serve the `main` branch at `/ (root)`. The `.nojekyll` file makes the static files available without Jekyll processing.
+Plain HTML, CSS, and JavaScript; no build step or application dependencies. GitHub Pages serves `main` at `/ (root)`. To transfer to an approved HDSB static host, copy the HTML, CSS, JavaScript, and `assets` folder. A board CMS may require permission to execute JavaScript.
 
-To transfer to an approved HDSB static host, copy `index.html`, `styles.css`, `app.js`, `data.js`, and the `assets` folder. A board CMS may require a separately approved static directory or permission to run JavaScript.
+- `index.html`: shell, branding, and script order.
+- `styles.css`: shared responsive design and accessibility styling.
+- `curriculum.css`: MAT1L curriculum layout.
+- `data.js`: original MAT2L topic planning data.
+- `mat1l-curriculum.js`: exact MAT1L expectation quotations and source metadata.
+- `mat1l.js`: curriculum grouping, search, and direct expectation links.
+- `app.js`: navigation, home, MAT2L views, and source notes.
+- `assets/hdsb-logo.svg`: HDSB logo.
 
-- `index.html`: page shell and HDSB branding.
-- `styles.css`: responsive layout, focus states, and print styling.
-- `data.js`: topics, proposed progressions, prompts, supports, and solutions.
-- `app.js`: course and topic navigation, topic search, and curriculum notes.
-- `assets/hdsb-logo.svg`: logo sourced from the HDSB website.
-
-There are no application dependencies, accounts, analytics, or student-information collection. Hash-based routes support links directly to courses and topics. Financial scenarios are fictional.
-
-## Verification
-
-JavaScript syntax checks pass. The original prototype was browser checked across all 24 course/topic views, including course highlighting, search and no-match results, solution disclosure, cross-course navigation, and keyboard skip-to-content access. Home, course, and topic layouts were checked at phone width. Numerical solutions were reviewed against their stated assumptions. Printed output and full accessibility certification remain unverified.
-
-## Next content work
-
-Map the HDSB-approved MAT1L/MAT2L expectations and source pages to each topic; check Grade 7/8 links and missing course coverage; inventory existing HDSB resources; then expand student and teacher materials.
+No accounts, analytics, or student-information collection. Financial examples in the older draft are fictional. This remains a planning resource and does not imply board approval.
 
 ## Change record
 
-- 2026-11-30: Initial HDSB-branded planning prototype; prepared for GitHub Pages and later HDSB hosting.
+- 2026-11-30: Replaced MAT1L draft topics with source-verbatim overall/specific expectations; distinguished TDSB financial literacy additions; retained MAT2L planning draft.
+- 2026-11-30: Initial HDSB-branded planning prototype and GitHub Pages hosting.

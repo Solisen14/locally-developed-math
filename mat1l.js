@@ -1,0 +1,70 @@
+(() => {
+  'use strict';
+  const curriculum = window.MAT1L_CURRICULUM;
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const searchable = value => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
+  const matches = (expectation, query) => searchable(`${expectation.code} ${expectation.text}`).includes(query);
+
+  window.renderMat1l = (main, crumbs, switches, selectedCode = '') => {
+    main.innerHTML = `${crumbs([{text:'MAT1L'}])}
+      <section class="course-hero"><p class="eyebrow">Grade 9 · Locally developed</p>
+        <h1>Explore MAT1L</h1><p class="lead">${escape(curriculum.description)}</p>${switches('MAT1L')}</section>
+      <aside class="teacher-note"><p>Curriculum expectations are quoted with their original codes and examples. Financial Literacy is identified separately as a TDSB submission. <a href="#sources">Source and organization notes</a>.</p></aside>
+      <nav class="strand-nav" aria-label="MAT1L strands">${curriculum.strands.map(s=>`<a href="#expectation/MAT1L/${s.overall[0].code}">${escape(s.title)}</a>`).join('')}</nav>
+      <section aria-labelledby="expectations-title">
+        <div class="toolbar"><div><h2 id="expectations-title">Overall Expectations</h2><p>Open an overall expectation to explore the specific expectations beneath it.</p></div>
+          <div class="search-wrap"><label for="expectation-search">Find an expectation</label><input id="expectation-search" type="search" placeholder="Search wording or code" autocomplete="off"></div></div>
+        <div class="curriculum-actions"><p id="expectation-count" class="topic-count" role="status" aria-live="polite"></p><div><button type="button" id="expand-expectations">Expand all</button><button type="button" id="collapse-expectations">Collapse all</button></div></div>
+        <div id="curriculum-strands"></div><p id="expectation-empty" class="empty" hidden>No expectations match. Try another word or code.</p>
+      </section>`;
+
+    function draw(query = '') {
+      const q = searchable(query), foundOverall = new Set(), foundSpecific = new Set();
+      const html = curriculum.strands.map(strand => {
+        const strandMatch = q && searchable(strand.title).includes(q);
+        const overalls = strand.overall.map(overall => {
+          const overallMatch = !q || strandMatch || matches(overall, q);
+          const groups = strand.groups.filter(g => overall.groups.includes(g.id)).map(group => {
+            const groupMatch = q && searchable(group.title).includes(q);
+            const expectations = group.expectations.filter(e => overallMatch || groupMatch || matches(e, q));
+            if (!expectations.length) return '';
+            expectations.forEach(e => foundSpecific.add(e.code));
+            return `<section class="specific-group" aria-labelledby="${overall.code}-${group.id}">
+              <h4 id="${overall.code}-${group.id}">${escape(group.title)}</h4><p class="curriculum-stem">${escape(curriculum.intro)}</p>
+              <ul class="specific-list">${expectations.map(e => `<li data-expectation="${e.code}"><p><a class="expectation-code" href="#expectation/MAT1L/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p></li>`).join('')}</ul></section>`;
+          }).join('');
+          if (!overallMatch && !groups) return '';
+          foundOverall.add(overall.code);
+          return `<details class="overall-expectation" id="${overall.code}" ${q?'open':''}>
+            <summary><span class="overall-code">${overall.code}</span><span class="overall-text">${escape(overall.text)}</span></summary>
+            <div class="specific-content"><h3>Specific Expectations</h3>
+              ${overall.crosscutting?'<p class="crosscutting-note">The source lists this literacy expectation without a separate block of specific expectations. The strand’s specific expectations are repeated below for navigation.</p>':''}
+              ${groups}</div></details>`;
+        }).join('');
+        if (!overalls) return '';
+        const source = curriculum.sources[strand.source];
+        return `<section class="curriculum-strand" aria-labelledby="strand-${strand.id}"><div class="strand-heading"><h2 id="strand-${strand.id}">${escape(strand.title)}</h2>
+          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.id==='money'?'13–14':strand.id==='measurement'?'15–16':'17–18'}</a>`:`<span class="submission-label">TDSB submission · November 2026</span><span>HDSB approval is not established by this document.</span>`}</p></div>
+          <p class="curriculum-stem">${escape(curriculum.intro)}</p>${overalls}</section>`;
+      }).join('');
+      document.getElementById('curriculum-strands').innerHTML = html;
+      document.getElementById('expectation-count').textContent = `${foundOverall.size} overall expectations · ${foundSpecific.size} specific expectations${q?' matching the search or shown for context':''} · unique codes`;
+      document.getElementById('expectation-empty').hidden = foundOverall.size > 0;
+    }
+    draw();
+    document.getElementById('expectation-search').addEventListener('input', event => draw(event.target.value));
+    document.getElementById('expand-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation').forEach(d => {d.open = true;}));
+    document.getElementById('collapse-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation').forEach(d => {d.open = false;}));
+    document.title = 'MAT1L Curriculum Expectations | HDSB Mathematics';
+    if (selectedCode) {
+      const target = Array.from(main.querySelectorAll('[data-expectation]')).find(e => e.dataset.expectation === selectedCode) || document.getElementById(selectedCode);
+      if (target) {
+        const overall = target.closest('details');
+        if (overall) overall.open = true;
+        target.classList.add('selected-expectation');
+        // Wait for the router's page-level focus and scroll before selecting this expectation.
+        requestAnimationFrame(() => {target.setAttribute('tabindex', '-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center'});});
+      }
+    }
+  };
+})();

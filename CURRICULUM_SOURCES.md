@@ -1,0 +1,31 @@
+# MAT1L source record
+
+Curriculum wording must be quoted exactly. Display whitespace may wrap differently; wording, examples, expectation codes, and punctuation must remain intact. Preserve historical example values rather than silently updating them.
+
+## Source documents
+
+1. **Locally Developed Compulsory Credit Courses, Grades 9 and 10: Mathematics (2005)**. [Full PDF](https://www.edugains.ca/files/resources/curriculumdocuments/ldcc_math_9_10.pdf). MAT1L expectations: printed pp. 13–18, PDF pp. 17–22. Money sense: pp. 13–14; measurement: pp. 15–16; proportional reasoning: pp. 17–18.
+2. **Toronto District School Board — Resubmission with Financial Literacy Expectations — November 2026**, supplied for this project. Its MAT1L section retains the original expectation codes and adds FIV.01 and FI1.01–FI1.06. This is a TDSB submission; it does not establish HDSB approval. The supplied document remains access controlled and is not copied into this public repository.
+
+The quotations were transcribed from the supplied curriculum text. All 94 unique MAT1L expectation codes were checked for coverage. Original LDCC statements were compared with the 2005 PDF; mathematical notation missing from converted text was checked visually in the PDF. The financial literacy statements retain the TDSB document’s wording and absence of terminal punctuation.
+
+## Notation restored after conversion
+
+- DCM2.02: ¼ inch.
+- DCM3.14: cm² and m².
+- DPR1.01: ¼, ⅓, ½, ⅔, and ¾.
+- DPR1.02: ¼, ½, ¾ and 1.
+- DPR1.03: 2 ½ + 1 ¾.
+- DPR1.04: ¼ and ⅒ of a dollar.
+- DPR1.05: ¼, ⅓, ½, ⅔ and ¾.
+- DPR1.10: ⅓ off. The equivalences and approximation symbols follow the supplied TDSB text.
+
+Stacked fractions are represented using equivalent Unicode fraction characters for web display. No mathematical values were changed.
+
+## Navigation arrangement
+
+The source strand titles and specific-expectation subgroup titles are verbatim. Numbered specific blocks appear under the corresponding overall expectations. The literacy overalls (DMSV.04, DCMV.05, DPRV.04) have no dedicated numbered specific block in the source; their strands’ blocks are repeated beneath them with an explanation. This website arrangement is a navigation aid, not an additional official mapping.
+
+## Before any curriculum update
+
+Compare every changed quotation against the relevant source, including examples, fractions, units, punctuation, and codes. Distinguish source requirements from authored teaching suggestions. Do not claim HDSB approval without the approved local document. Verify unique code coverage, direct links, search, keyboard use, mobile layout, and existing MAT2L navigation before publishing.
