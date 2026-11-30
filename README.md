@@ -37,5 +37,7 @@ No accounts, analytics, or student-information collection. Financial examples in
 
 ## Change record
 
+Validation for the MAT1L revision: all 94 unique expectation codes accounted for; quotations compared with the supplied text and original PDF; mathematical notation checked visually; JavaScript syntax and renderer checks passed. Live browser checks passed for search by code, empty results, expand/collapse, direct links with focus, keyboard disclosure, source notes, home navigation, and earlier MAT1L topic URLs. Desktop and 500px-wide layouts showed no horizontal overflow. The existing MAT2L budget activity and solution disclosure passed a regression check. Full accessibility certification and printed output have not been assessed.
+
 - 2026-11-30: Replaced MAT1L draft topics with source-verbatim overall/specific expectations; distinguished TDSB financial literacy additions; retained MAT2L planning draft.
 - 2026-11-30: Initial HDSB-branded planning prototype and GitHub Pages hosting.

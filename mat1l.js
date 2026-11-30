@@ -36,7 +36,7 @@
           if (!overallMatch && !groups) return '';
           foundOverall.add(overall.code);
           return `<details class="overall-expectation" id="${overall.code}" ${q?'open':''}>
-            <summary><span class="overall-code">${overall.code}</span><span class="overall-text">${escape(overall.text)}</span></summary>
+            <summary><span class="overall-code">${overall.code}</span> • <span class="overall-text">${escape(overall.text)}</span></summary>
             <div class="specific-content"><h3>Specific Expectations</h3>
               ${overall.crosscutting?'<p class="crosscutting-note">The source lists this literacy expectation without a separate block of specific expectations. The strand’s specific expectations are repeated below for navigation.</p>':''}
               ${groups}</div></details>`;
@@ -48,7 +48,7 @@
           <p class="curriculum-stem">${escape(curriculum.intro)}</p>${overalls}</section>`;
       }).join('');
       document.getElementById('curriculum-strands').innerHTML = html;
-      document.getElementById('expectation-count').textContent = `${foundOverall.size} overall expectations · ${foundSpecific.size} specific expectations${q?' matching the search or shown for context':''} · unique codes`;
+      document.getElementById('expectation-count').textContent = `${foundOverall.size} overall expectation${foundOverall.size===1?'':'s'} · ${foundSpecific.size} specific expectation${foundSpecific.size===1?'':'s'}${q?' matching the search or shown for context':''} · unique codes`;
       document.getElementById('expectation-empty').hidden = foundOverall.size > 0;
     }
     draw();
