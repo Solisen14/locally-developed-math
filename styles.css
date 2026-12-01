@@ -4,7 +4,7 @@
 .hero .eyebrow{max-width:none;margin-bottom:18px;letter-spacing:.14em}
 .home-intro{font-size:clamp(1.5rem,3vw,2rem);line-height:1.45;max-width:1000px;color:var(--ink);margin-bottom:0}
 .card-top .course-code{margin:0}
-.scope-entry{border-top:1px solid var(--line);padding-top:28px}
+.scope-entry{border-top:1px solid var(--line);padding-top:28px;margin-bottom:32px}
 .scope-entry h2{margin-bottom:12px}
 .scope-entry p{margin-bottom:18px;max-width:760px}
 .scope-entry-link{display:inline-block;padding:12px 18px;border:1px solid var(--blue);border-radius:7px;font-weight:700;text-decoration:none}
