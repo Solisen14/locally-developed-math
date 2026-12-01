@@ -16,7 +16,7 @@
         <h5><a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(link.title)} (opens in a new tab)">${escape(link.title)}</a></h5>
         <p class="resource-publisher">${escape(link.publisher)}</p><p>${escape(link.description)}</p>
       </article>`).join('')}</div>
-      <p class="resource-use"><strong>Try in MAT1L:</strong> ${escape(item.use)}</p>
+      <p class="resource-use"><strong>Try in ${escape(course)}:</strong> ${escape(item.use)}</p>
       <p class="resource-scope">${escape(item.scope)}</p>
       <p class="resource-editorial">Suggested teaching supports, separate from the curriculum quotation. Links open in a new tab.</p>
     </div>`;
