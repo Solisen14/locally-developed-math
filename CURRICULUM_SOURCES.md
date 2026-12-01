@@ -4,7 +4,7 @@ Curriculum wording must be quoted exactly. Display whitespace may wrap different
 
 ## Source documents
 
-1. **Locally Developed Compulsory Credit Courses, Grades 9 and 10: Mathematics (2005)**. [Full PDF](https://www.edugains.ca/files/resources/curriculumdocuments/ldcc_math_9_10.pdf). MAT1L expectations: printed pp. 13–18, PDF pp. 17–22. Money sense: pp. 13–14; measurement: pp. 15–16; proportional reasoning: pp. 17–18.
+1. **Locally Developed Compulsory Credit Courses, Grades 9 and 10: Mathematics (2005)**. [Full PDF](https://drive.google.com/file/d/1TAa1Fzqvk0KsVx-3CaAkUJUudselhi4q/view?usp=sharing). MAT1L expectations: printed pp. 13–18, PDF pp. 17–22. Money sense: pp. 13–14; measurement: pp. 15–16; proportional reasoning: pp. 17–18.
 2. **Toronto District School Board — Resubmission with Financial Literacy Expectations — November 2026**, supplied for this project. Its MAT1L section retains the original expectation codes and adds FIV.01 and FI1.01–FI1.06. This is a TDSB submission; it does not establish HDSB approval. The supplied document remains access controlled and is not copied into this public repository.
 
 The quotations were transcribed from the supplied curriculum text. All 94 unique MAT1L expectation codes were checked for coverage. Original LDCC statements were compared with the 2005 PDF; mathematical notation missing from converted text was checked visually in the PDF. The financial literacy statements retain the TDSB document’s wording and absence of terminal punctuation.
