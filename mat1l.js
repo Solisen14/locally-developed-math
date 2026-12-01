@@ -26,7 +26,7 @@
     const curriculum = window[code + '_CURRICULUM'];
     main.innerHTML = `${crumbs([{text:code}])}
       <section class="course-hero"><p class="eyebrow">Grade ${code==='MAT1L'?9:10} · Locally developed</p>
-        <h1>Explore ${code}</h1><p class="lead">${escape(curriculum.description)}</p>${switches(code)}</section>
+        <h1>Explore ${code}</h1><p class="lead">${escape(curriculum.description)}</p>${switches(code)}<p class="course-progression-link"><a href="#progression">Grades 7–10 scope and sequence</a></p></section>
       <aside class="teacher-note"><p>Curriculum expectations are quoted with their original codes and examples. Financial Literacy is identified separately as a TDSB submission. <a href="#sources">Source and organization notes</a>.</p></aside>
       <nav class="strand-nav" aria-label="${code} strands">${curriculum.strands.map(s=>`<a href="#expectation/${code}/${s.overall[0].code}">${escape(s.title)}</a>`).join('')}</nav>
       <section aria-labelledby="expectations-title">

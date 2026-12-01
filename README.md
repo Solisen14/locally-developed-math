@@ -1,4 +1,4 @@
-# HDSB Mathematics Learning Hub
+# HDSB Mathematics Curriculum Hub
 
 An HDSB-branded planning resource for locally developed mathematics. The home page has separate Explore MAT1L and Explore MAT2L panels.
 
@@ -44,3 +44,9 @@ Validation for the MAT1L revision: all 94 unique expectation codes accounted for
 
 - 2026-11-30: Replaced MAT1L draft topics with source-verbatim overall/specific expectations; distinguished TDSB financial literacy additions; retained MAT2L planning draft.
 - 2026-11-30: Initial HDSB-branded planning prototype and GitHub Pages hosting.
+
+## Grades 7–10 scope and sequence
+
+The `#progression` route connects selected expectations in eleven topic groups across Grade 7, Grade 8, MAT1L and MAT2L. It is available from the landing page and both course pages. It is not complete course coverage or a prescribed teaching order. Elementary quotations are stored in `progression-data.js`; MAT1L/MAT2L quotations are resolved directly from the existing curriculum data so wording is not duplicated. `progression.js` renders four columns, with two- and one-column responsive layouts. Financial literacy source status is preserved, and the matching wording in both courses is made explicit.
+
+December 1, 2026: removed the planning badge and promotional headings, changed Learning Hub to Curriculum Hub, enlarged the landing introduction, and restored access to selected Grades 7–10 curriculum connections. Existing curriculum pages and financial resource disclosures remain in place.
