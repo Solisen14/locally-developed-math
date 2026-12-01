@@ -79,7 +79,7 @@
       if (target) {
         const overall = target.closest('details');
         if (overall) overall.open = true;
-        const specific = target.querySelector('.specific-expectation');
+        const specific = target.hasAttribute('data-expectation') ? target.querySelector('.specific-expectation') : null;
         if (specific) specific.open = true;
         target.classList.add('selected-expectation');
         // Wait for the router's page-level focus and scroll before selecting this expectation.
