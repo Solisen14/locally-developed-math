@@ -27,7 +27,7 @@
     main.innerHTML = `${crumbs([{text:code}])}
       <section class="course-hero"><p class="eyebrow">Grade ${code==='MAT1L'?9:10} · Locally developed</p>
         <h1>Explore ${code}</h1><p class="lead">${escape(curriculum.description)}</p>${switches(code)}<p class="course-progression-link"><a href="#progression">Grades 7–10 scope and sequence</a></p></section>
-      <aside class="teacher-note"><p>Curriculum expectations are quoted with their original codes and examples. Financial Literacy is identified separately as a TDSB submission. <a href="#sources">Source and organization notes</a>.</p></aside>
+      <aside class="teacher-note"><p>Curriculum expectations are quoted with their original codes and examples. Financial Literacy is identified separately as a Ministry requirement for both courses by September 2027; its navigation codes follow the TDSB submission. <a href="#sources">Source and organization notes</a>.</p></aside>
       <nav class="strand-nav" aria-label="${code} strands">${curriculum.strands.map(s=>`<a href="#expectation/${code}/${s.overall[0].code}">${escape(s.title)}</a>`).join('')}</nav>
       <section aria-labelledby="expectations-title">
         <div class="toolbar"><div><h2 id="expectations-title">Overall Expectations</h2><p>Open an overall expectation to explore the specific expectations beneath it.</p></div>
@@ -62,7 +62,7 @@
         if (!overalls) return '';
         const source = curriculum.sources[strand.source];
         return `<section class="curriculum-strand" aria-labelledby="strand-${strand.id}"><div class="strand-heading"><h2 id="strand-${strand.id}">${escape(strand.title)}</h2>
-          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.pdfPages.map(p=>p-4).join('–')}</a>`:`<span class="submission-label">TDSB submission · November 2026</span><span>HDSB approval is not established by this document.</span>`}</p></div>
+          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.pdfPages.map(p=>p-4).join('–')}</a>`:`<span class="submission-label">Ministry-required Financial Literacy · September 2027</span><span>Expectation codes follow the November 2026 TDSB submission. HDSB approval of the revised course documents is not established.</span>`}</p></div>
           <p class="curriculum-stem">${escape(curriculum.intro)}</p>${overalls}</section>`;
       }).join('');
       document.getElementById('curriculum-strands').innerHTML = html;
