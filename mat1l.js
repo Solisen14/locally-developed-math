@@ -5,11 +5,65 @@
   const matches = (expectation, query) => searchable(`${expectation.code} ${expectation.text}`).includes(query);
 
 
+  // Exact elementary curriculum references supplied in Ministry Appendix A (Nov 30, 2026).
+  const MINISTRY_SUPPORT_LINKS = {
+    "FI1.01": [
+      {
+        "code": "4F1.3",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g4-math/strand-f/f1#f1-3"
+      }
+    ],
+    "FI1.02": [
+      {
+        "code": "5F1.3",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g5-math/strand-f/f1#f1-3"
+      },
+      {
+        "code": "6F1.2",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g6-math/strand-f/f1#f1-2"
+      },
+      {
+        "code": "6F1.3",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g6-math/strand-f/f1#f1-3"
+      }
+    ],
+    "FI1.03": [
+      {
+        "code": "5F1.4",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g5-math/strand-f/f1#f1-4"
+      }
+    ],
+    "FI1.04": [
+      {
+        "code": "7F1.1",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g7-math/strand-f/f1#f1-1"
+      }
+    ],
+    "FI1.05": [
+      {
+        "code": "8F1.6",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g8-math/strand-f/f1#f1-6"
+      }
+    ],
+    "FI1.06": [
+      {
+        "code": "8F1.4",
+        "url": "https://www.dcp.edu.gov.on.ca/en/curriculum/elementary-mathematics/grades/g8-math/strand-f/f1#f1-4"
+      }
+    ]
+  };
+  function ministrySupportLinks(expectationCode) {
+    const links = MINISTRY_SUPPORT_LINKS[expectationCode];
+    if (!links) return '';
+    return `<div class="ministry-connections" role="group" aria-label="Ministry curriculum connections for ${escape(expectationCode)}"><p><strong>Ministry curriculum connections (Appendix A)</strong></p><p>${links.map(link => `<a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="Ontario Grade ${escape(link.code[0])} curriculum expectation ${escape(link.code.slice(1))} (opens in a new tab)">${escape(link.code)}</a>`).join(' · ')}</p></div>`;
+  }
+
   // Authored resource notes are kept separate from verbatim curriculum quotations.
   function resourceLinks(course, expectationCode) {
     const item = window.CURRICULUM_RESOURCES?.[course]?.[expectationCode];
     if (!item) return '';
     return `<div class="expectation-resources" role="group" aria-label="Resources for ${expectationCode}">
+      ${ministrySupportLinks(expectationCode)}
       <p class="resources-label">Resources to explore</p>
       <div class="resource-grid">${item.links.map(link=>`<article class="resource-card">
         <p class="resource-format">${escape(link.format)}</p>
@@ -62,7 +116,7 @@
         if (!overalls) return '';
         const source = curriculum.sources[strand.source];
         return `<section class="curriculum-strand" aria-labelledby="strand-${strand.id}"><div class="strand-heading"><h2 id="strand-${strand.id}">${escape(strand.title)}</h2>
-          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.pdfPages.map(p=>p-4).join('–')}</a>`:`<span class="submission-label">Ministry-required Financial Literacy · September 2027</span><span>Expectation codes follow the November 2026 TDSB submission. HDSB approval of the revised course documents is not established.</span>`}</p></div>
+          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.pdfPages.map(p=>p-4).join('–')}</a>`:`<span class="submission-label">Ministry-required Financial Literacy · September 2027</span><span>Ministry overall expectation: F1. Navigation codes follow the November 2026 TDSB submission. HDSB approval of the revised course documents is not established.</span>`}</p></div>
           <p class="curriculum-stem">${escape(curriculum.intro)}</p>${overalls}</section>`;
       }).join('');
       document.getElementById('curriculum-strands').innerHTML = html;
