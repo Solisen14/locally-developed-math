@@ -29,3 +29,9 @@ The source strand titles and specific-expectation subgroup titles are verbatim. 
 ## Before any curriculum update
 
 Compare every changed quotation against the relevant source, including examples, fractions, units, punctuation, and codes. Distinguish source requirements from authored teaching suggestions. Do not claim HDSB approval without the approved local document. Verify unique code coverage, direct links, search, keyboard use, mobile layout, and existing MAT2L navigation before publishing.
+
+## MAT2L source record
+
+MAT2L expectations: original 2005 PDF printed pp. 20–23 (PDF pp. 24–27), plus the MAT2L Financial Literacy section in the supplied TDSB November 2026 submission. Coverage: 12 overall and 58 specific expectations, including the financial literacy addition. All 70 unique codes are retained. Strand and subgroup titles are verbatim. Literacy overalls EMSV.03, EUMV.05, and EPRV.03 repeat their strand’s specific blocks for navigation, with the same explanatory note as MAT1L.
+
+Notation restored after conversion, checked visually against the original PDF: EUM2.01 uses ⅛ inch and ¹⁄₁₆ inch; EUM3.08 uses πr²; EPR1.03 uses ¼ off $40. EPR1.02 follows the supplied TDSB text’s equivalence and approximation notation. Word wrapping and fraction typesetting differ from the PDF; mathematical values and wording are preserved.

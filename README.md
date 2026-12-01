@@ -16,9 +16,9 @@ The three literacy overall expectations have no separate numbered specific-expec
 
 `mat1l-curriculum.js` holds the quotations separately from display logic. Layout whitespace is normalized. Fractions lost in conversion were checked against the original PDF. See [CURRICULUM_SOURCES.md](CURRICULUM_SOURCES.md) for sources and notation details. Any curriculum-text edit requires comparison with its source before publishing.
 
-## MAT2L status
+## MAT2L curriculum navigator
 
-MAT2L retains the earlier topic-based planning draft. Its Grade 7/8 connections, proposed course learning, and sample activities have not yet received the MAT1L source-verbatim revision. Do not treat those draft teaching suggestions as curriculum quotations or complete course coverage.
+MAT2L uses the same shared navigator as MAT1L: source strand titles, overall expectations, and specific-expectation subgroups, with search and direct links. It includes 12 overall and 58 unique specific expectations: 11 overall and 52 specific expectations from the original curriculum, plus the separately labelled TDSB financial literacy additions. The same mandatory exact-wording rule applies to both courses. Earlier MAT2L topic routes open its curriculum navigator.
 
 ## Hosting and transfer
 
@@ -29,13 +29,16 @@ Plain HTML, CSS, and JavaScript; no build step or application dependencies. GitH
 - `curriculum.css`: MAT1L curriculum layout.
 - `data.js`: original MAT2L topic planning data.
 - `mat1l-curriculum.js`: exact MAT1L expectation quotations and source metadata.
-- `mat1l.js`: curriculum grouping, search, and direct expectation links.
+- `mat1l.js`: shared curriculum grouping, search, and direct expectation links for both courses.
+- `mat2l-curriculum.js`: exact MAT2L quotations and source metadata.
 - `app.js`: navigation, home, MAT2L views, and source notes.
 - `assets/hdsb-logo.svg`: HDSB logo.
 
 No accounts, analytics, or student-information collection. Financial examples in the older draft are fictional. This remains a planning resource and does not imply board approval.
 
 ## Change record
+
+- 2026-12-01: Replaced MAT2L draft topics with exact source expectations; shared the existing MAT1L navigator across both courses; retained the MAT1L quotation data unchanged.
 
 Validation for the MAT1L revision: all 94 unique expectation codes accounted for; quotations compared with the supplied text and original PDF; mathematical notation checked visually; JavaScript syntax and renderer checks passed. Live browser checks passed for search by code, empty results, expand/collapse, direct links with focus, keyboard disclosure, source notes, home navigation, and earlier MAT1L topic URLs. Desktop and 500px-wide layouts showed no horizontal overflow. The existing MAT2L budget activity and solution disclosure passed a regression check. Full accessibility certification and printed output have not been assessed.
 

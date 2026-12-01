@@ -1,16 +1,16 @@
 (() => {
   'use strict';
-  const curriculum = window.MAT1L_CURRICULUM;
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const searchable = value => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
   const matches = (expectation, query) => searchable(`${expectation.code} ${expectation.text}`).includes(query);
 
-  window.renderMat1l = (main, crumbs, switches, selectedCode = '') => {
-    main.innerHTML = `${crumbs([{text:'MAT1L'}])}
-      <section class="course-hero"><p class="eyebrow">Grade 9 · Locally developed</p>
-        <h1>Explore MAT1L</h1><p class="lead">${escape(curriculum.description)}</p>${switches('MAT1L')}</section>
+  window.renderCurriculum = (main, crumbs, switches, code = 'MAT1L', selectedCode = '') => {
+    const curriculum = window[code + '_CURRICULUM'];
+    main.innerHTML = `${crumbs([{text:code}])}
+      <section class="course-hero"><p class="eyebrow">Grade ${code==='MAT1L'?9:10} · Locally developed</p>
+        <h1>Explore ${code}</h1><p class="lead">${escape(curriculum.description)}</p>${switches(code)}</section>
       <aside class="teacher-note"><p>Curriculum expectations are quoted with their original codes and examples. Financial Literacy is identified separately as a TDSB submission. <a href="#sources">Source and organization notes</a>.</p></aside>
-      <nav class="strand-nav" aria-label="MAT1L strands">${curriculum.strands.map(s=>`<a href="#expectation/MAT1L/${s.overall[0].code}">${escape(s.title)}</a>`).join('')}</nav>
+      <nav class="strand-nav" aria-label="${code} strands">${curriculum.strands.map(s=>`<a href="#expectation/${code}/${s.overall[0].code}">${escape(s.title)}</a>`).join('')}</nav>
       <section aria-labelledby="expectations-title">
         <div class="toolbar"><div><h2 id="expectations-title">Overall Expectations</h2><p>Open an overall expectation to explore the specific expectations beneath it.</p></div>
           <div class="search-wrap"><label for="expectation-search">Find an expectation</label><input id="expectation-search" type="search" placeholder="Search wording or code" autocomplete="off"></div></div>
@@ -31,7 +31,7 @@
             expectations.forEach(e => foundSpecific.add(e.code));
             return `<section class="specific-group" aria-labelledby="${overall.code}-${group.id}">
               <h4 id="${overall.code}-${group.id}">${escape(group.title)}</h4><p class="curriculum-stem">${escape(curriculum.intro)}</p>
-              <ul class="specific-list">${expectations.map(e => `<li data-expectation="${e.code}"><p><a class="expectation-code" href="#expectation/MAT1L/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p></li>`).join('')}</ul></section>`;
+              <ul class="specific-list">${expectations.map(e => `<li data-expectation="${e.code}"><p><a class="expectation-code" href="#expectation/${code}/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p></li>`).join('')}</ul></section>`;
           }).join('');
           if (!overallMatch && !groups) return '';
           foundOverall.add(overall.code);
@@ -44,7 +44,7 @@
         if (!overalls) return '';
         const source = curriculum.sources[strand.source];
         return `<section class="curriculum-strand" aria-labelledby="strand-${strand.id}"><div class="strand-heading"><h2 id="strand-${strand.id}">${escape(strand.title)}</h2>
-          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.id==='money'?'13–14':strand.id==='measurement'?'15–16':'17–18'}</a>`:`<span class="submission-label">TDSB submission · November 2026</span><span>HDSB approval is not established by this document.</span>`}</p></div>
+          <p class="source-caption">${strand.source==='ldcc-2005'?`<a href="${source.url}#page=${strand.pdfPages[0]}">2005 LDCC curriculum · pp. ${strand.pdfPages.map(p=>p-4).join('–')}</a>`:`<span class="submission-label">TDSB submission · November 2026</span><span>HDSB approval is not established by this document.</span>`}</p></div>
           <p class="curriculum-stem">${escape(curriculum.intro)}</p>${overalls}</section>`;
       }).join('');
       document.getElementById('curriculum-strands').innerHTML = html;
@@ -55,7 +55,7 @@
     document.getElementById('expectation-search').addEventListener('input', event => draw(event.target.value));
     document.getElementById('expand-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation').forEach(d => {d.open = true;}));
     document.getElementById('collapse-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation').forEach(d => {d.open = false;}));
-    document.title = 'MAT1L Curriculum Expectations | HDSB Mathematics';
+    document.title = `${code} Curriculum Expectations | HDSB Mathematics`;
     if (selectedCode) {
       const target = Array.from(main.querySelectorAll('[data-expectation]')).find(e => e.dataset.expectation === selectedCode) || document.getElementById(selectedCode);
       if (target) {
