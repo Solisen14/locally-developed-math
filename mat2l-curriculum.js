@@ -6,7 +6,7 @@ window.MAT2L_CURRICULUM = {
   "sources": {
     "ldcc-2005": {
       "title": "Locally Developed Compulsory Credit Courses, Grades 9 and 10: Mathematics (2005)",
-      "url": "https://drive.google.com/file/d/0B6W69r2qnlyoSEtPVFdnY3BjWXM/view?usp=drivesdk&resourcekey=0-5IJIInNxIc6mipvFXBKTDA",
+      "url": "https://drive.google.com/file/d/1TAa1Fzqvk0KsVx-3CaAkUJUudselhi4q/view?usp=sharing",
       "pages": "20–23"
     },
     "tdsb-2026": {
