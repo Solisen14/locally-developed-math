@@ -4,6 +4,24 @@
   const searchable = value => value.toLocaleLowerCase().replace(/\s+/g, ' ').trim();
   const matches = (expectation, query) => searchable(`${expectation.code} ${expectation.text}`).includes(query);
 
+
+  // Authored resource notes are kept separate from verbatim curriculum quotations.
+  function resourceLinks(course, expectationCode) {
+    const item = window.CURRICULUM_RESOURCES?.[course]?.[expectationCode];
+    if (!item) return '';
+    return `<div class="expectation-resources" role="group" aria-label="Resources for ${expectationCode}">
+      <p class="resources-label">Resources to explore</p>
+      <div class="resource-grid">${item.links.map(link=>`<article class="resource-card">
+        <p class="resource-format">${escape(link.format)}</p>
+        <h5><a href="${escape(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escape(link.title)} (opens in a new tab)">${escape(link.title)}</a></h5>
+        <p class="resource-publisher">${escape(link.publisher)}</p><p>${escape(link.description)}</p>
+      </article>`).join('')}</div>
+      <p class="resource-use"><strong>Try in MAT1L:</strong> ${escape(item.use)}</p>
+      <p class="resource-scope">${escape(item.scope)}</p>
+      <p class="resource-editorial">Suggested teaching supports, separate from the curriculum quotation. Links open in a new tab.</p>
+    </div>`;
+  }
+
   window.renderCurriculum = (main, crumbs, switches, code = 'MAT1L', selectedCode = '') => {
     const curriculum = window[code + '_CURRICULUM'];
     main.innerHTML = `${crumbs([{text:code}])}
@@ -31,7 +49,7 @@
             expectations.forEach(e => foundSpecific.add(e.code));
             return `<section class="specific-group" aria-labelledby="${overall.code}-${group.id}">
               <h4 id="${overall.code}-${group.id}">${escape(group.title)}</h4><p class="curriculum-stem">${escape(curriculum.intro)}</p>
-              <ul class="specific-list">${expectations.map(e => `<li data-expectation="${e.code}"><p><a class="expectation-code" href="#expectation/${code}/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p></li>`).join('')}</ul></section>`;
+              <ul class="specific-list">${expectations.map(e => `<li data-expectation="${e.code}"><p><a class="expectation-code" href="#expectation/${code}/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p>${resourceLinks(code,e.code)}</li>`).join('')}</ul></section>`;
           }).join('');
           if (!overallMatch && !groups) return '';
           foundOverall.add(overall.code);
