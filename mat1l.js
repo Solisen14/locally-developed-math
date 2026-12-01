@@ -49,7 +49,7 @@
             expectations.forEach(e => foundSpecific.add(e.code));
             return `<section class="specific-group" aria-labelledby="${overall.code}-${group.id}">
               <h4 id="${overall.code}-${group.id}">${escape(group.title)}</h4><p class="curriculum-stem">${escape(curriculum.intro)}</p>
-              <ul class="specific-list">${expectations.map(e => `<li data-expectation="${e.code}"><p><a class="expectation-code" href="#expectation/${code}/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p>${resourceLinks(code,e.code)}</li>`).join('')}</ul></section>`;
+              <ul class="specific-list">${expectations.map(e => { const resources = resourceLinks(code,e.code); const statement = `<span class="expectation-code">${e.code}</span><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span>`; return `<li data-expectation="${e.code}">${resources ? `<details class="specific-expectation"><summary>${statement}</summary>${resources}<p class="expectation-permalink"><a href="#expectation/${code}/${e.code}">Link to ${e.code}</a></p></details>` : `<p><a class="expectation-code" href="#expectation/${code}/${e.code}" aria-label="Link to ${e.code}">${e.code}</a><span aria-hidden="true"> – </span><span class="expectation-text">${escape(e.text)}</span></p>`}</li>`; }).join('')}</ul></section>`;
           }).join('');
           if (!overallMatch && !groups) return '';
           foundOverall.add(overall.code);
@@ -72,13 +72,15 @@
     draw();
     document.getElementById('expectation-search').addEventListener('input', event => draw(event.target.value));
     document.getElementById('expand-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation').forEach(d => {d.open = true;}));
-    document.getElementById('collapse-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation').forEach(d => {d.open = false;}));
+    document.getElementById('collapse-expectations').addEventListener('click', () => main.querySelectorAll('.overall-expectation, .specific-expectation').forEach(d => {d.open = false;}));
     document.title = `${code} Curriculum Expectations | HDSB Mathematics`;
     if (selectedCode) {
       const target = Array.from(main.querySelectorAll('[data-expectation]')).find(e => e.dataset.expectation === selectedCode) || document.getElementById(selectedCode);
       if (target) {
         const overall = target.closest('details');
         if (overall) overall.open = true;
+        const specific = target.querySelector('.specific-expectation');
+        if (specific) specific.open = true;
         target.classList.add('selected-expectation');
         // Wait for the router's page-level focus and scroll before selecting this expectation.
         requestAnimationFrame(() => {target.setAttribute('tabindex', '-1');target.focus({preventScroll:true});target.scrollIntoView({block:'center'});});
