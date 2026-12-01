@@ -7,12 +7,12 @@ window.MAT1L_CURRICULUM = {
   "sources": {
     "ldcc-2005": {
       "title": "Locally Developed Compulsory Credit Courses, Grades 9 and 10: Mathematics (2005)",
-      "url": "https://www.edugains.ca/files/resources/curriculumdocuments/ldcc_math_9_10.pdf",
+      "url": "https://drive.google.com/file/d/0B6W69r2qnlyoSEtPVFdnY3BjWXM/view?usp=drivesdk&resourcekey=0-5IJIInNxIc6mipvFXBKTDA",
       "pages": "13–18"
     },
     "tdsb-2026": {
-      "title": "Toronto District School Board — Resubmission with Financial Literacy Expectations — November 2026",
-      "status": "TDSB submission; HDSB approval is not established by this document."
+      "title": "Ontario Ministry of Education — Mandatory Financial Literacy Learning (Appendix A); TDSB November 2026 resubmission",
+      "status": "Ministry-required for both courses by September 2027; expectation codes follow the TDSB resubmission. HDSB approval of the revised course documents is not established."
     }
   },
   "strands": [
